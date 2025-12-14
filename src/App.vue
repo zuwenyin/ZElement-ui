@@ -1,85 +1,65 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
+  <div class="content">
+    <div class="title">
+      <span>Z-ELement组件展示</span>
     </div>
-  </header>
+    <div class="nav">
+      <router-link to="/icon">Icon</router-link>
+      <router-link to="/button">Button</router-link>
+      <router-link to="/card">Card</router-link>
+      <router-link to="/dialog">Dialog</router-link>
+      <router-link to="/pager">Pager</router-link>
+      <router-link to="/collapse">Collapse</router-link>
+      <router-link to="/tooltip">Tooltip</router-link>
+      <router-link to="/dropdown">Dropdown</router-link>
+    </div>
+    <div class="display-area">
+      <router-view />
+    </div>
+  </div>
 
-  <RouterView />
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
-}
+<style lang="scss" scoped>
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
+  .title {
+    font-size: 20px;
+    color: var(--z-text-color-regular);
+  }
 
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
-}
-
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
+  .nav {
+    width: 100%;
     display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+    justify-content: space-around;
+    margin: 20px 0;
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+    a {
+      text-decoration: none;
+      position: relative;
+      color: var(--z-color-primary);
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+      &.active.router-link-exact-active::after {
+        content: "";
+        background-color: var(--z-color-success);
+        width: 80%;
+        height: 3px;
+        bottom: -3px;
+        left: 50%;
+        transform: translateX(-50%);
+        position: absolute;
+        display: block;
 
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
+      }
+    }
 
-    padding: 1rem 0;
-    margin-top: 1rem;
+
   }
 }
 </style>
